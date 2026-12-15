@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDIO — Portfolio & Creative Archive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#f9f9f9',
+            ink: '#141414',
+            muted: '#6b6b6b',
+            line: '#e2e2e2',
+            darkbg: '#09090b',
+            darkcard: '#121215',
+            darkline: '#242429',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.55); }
+  </style>
+</head>
+<body class="bg-surface text-ink dark:bg-darkbg dark:text-zinc-100 antialiased min-h-screen flex flex-col selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
+
+  <!-- TOP NAVIGATION BAR (Upper-right Logo as requested) -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-[1800px] mx-auto px-5 md:px-12 h-16 flex items-center justify-between">
+      <!-- Left: Navigation Links -->
+      <nav class="flex items-center gap-5 md:gap-8">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link text-[11px] font-semibold uppercase tracking-[0.16em] pb-1 border-b border-transparent transition-all">HOME</button>
+        <button onclick="navigate('projects')" data-nav="projects" class="nav-link text-[11px] font-semibold uppercase tracking-[0.16em] pb-1 border-b border-transparent transition-all">PROJECTS</button>
+        <button onclick="navigate('assets')" data-nav="assets" class="nav-link text-[11px] font-semibold uppercase tracking-[0.16em] pb-1 border-b border-transparent transition-all">ASSETS</button>
+        <button onclick="navigate('about')" data-nav="about" class="nav-link text-[11px] font-semibold uppercase tracking-[0.16em] pb-1 border-b border-transparent transition-all">ABOUT</button>
+      </nav>
+
+      <!-- Right: Studio Controls + Upper-Right Corner Brand Logo -->
+      <div class="flex items-center gap-4 md:gap-6">
+        <!-- Sync Status Indicator -->
+        <div id="sync-badge" class="hidden lg:flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider opacity-65">
+          <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span id="sync-label">D:\PORTFOLIO\UPLOADS</span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" title="Toggle Light / Dark Theme" class="p-1.5 opacity-75 hover:opacity-100 transition-opacity">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+
+        <!-- Studio Admin Trigger (Auto-visible on localhost or when PIN unlocked) -->
+        <button id="studio-admin-btn" onclick="openStudioDrawer('upload')" class="hidden items-center gap-1.5 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] border border-current hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+          <span class="material-symbols-outlined text-[14px]">add</span>
+          <span>STUDIO</span>
+        </button>
+
+        <!-- Upper-Right Corner Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 group text-right pl-2">
+          <span id="brand-name-display" class="text-sm md:text-base font-bold tracking-[-0.03em] uppercase">STUDIO</span>
+          <div id="brand-logo-container" class="w-7 h-7 flex items-center justify-center overflow-hidden">
+            <!-- Default Geometric Swiss Mark -->
+            <svg viewBox="0 0 32 32" class="w-6 h-6 stroke-current fill-none" stroke-width="2.2">
+              <rect x="3" y="3" width="26" height="26" />
+              <line x1="3" y1="16" x2="29" y2="16" />
+              <line x1="16" y1="3" x2="16" y2="29" />
+              <rect x="16" y="3" width="13" height="13" class="fill-current" />
+            </svg>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME (Full-Screen Image + Finger-Rectangled VIEW PROJECTS)    -->
+  <!-- ===================================================================== -->
+  <section id="view-home" class="page-view relative w-full h-screen flex flex-col justify-between overflow-hidden bg-black text-white">
+    <!-- Full-Viewport Background Image -->
+    <div id="home-hero-bg" class="absolute inset-0 z-0 bg-cover bg-center transition-all duration-700 scale-[1.01]"
+      style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2400&q=85');">
+    </div>
+    <!-- Subtle Architectural Vignette for Crisp Legibility -->
+    <div class="absolute inset-0 z-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75"></div>
+
+    <!-- Top Spacer -->
+    <div class="h-16"></div>
+
+    <!-- Bottom Hero Copy + Finger-Rectangled VIEW PROJECTS Button Above Footer -->
+    <div class="relative z-10 max-w-[1800px] w-full mx-auto px-5 md:px-12 pb-10 md:pb-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div class="max-w-3xl">
+        <p id="home-kicker" class="font-mono text-[11px] uppercase tracking-[0.22em] text-white/75 mb-3">SELECTED ARCHIVE — 2024 / 2026</p>
+        <h1 id="home-headline" class="text-4xl sm:text-6xl md:text-[72px] font-medium tracking-[-0.04em] leading-[1.04] text-white">
+          Spatial Form, 3D Craft &amp; Visual Systems
+        </h1>
+        <p id="home-subheadline" class="mt-4 text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
+          Independent design direction, architectural visualization, procedural surfaces, and digital brand architecture.
+        </p>
+      </div>
+
+      <!-- Finger-Rectangled Size Button directly above Footer -->
+      <div class="shrink-0">
+        <button onclick="navigate('projects')"
+          class="inline-flex items-center justify-between gap-5 bg-white text-black px-7 py-3.5 min-w-[204px] h-[48px] text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-zinc-200 active:scale-[0.99] transition-all group shadow-lg">
+          <span>VIEW PROJECTS</span>
+          <span class="material-symbols-outlined text-[17px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: PROJECTS (Grid Views, List View, Randomize, Edit Grid Power)  -->
+  <!-- ===================================================================== -->
+  <section id="view-projects" class="page-view hidden flex-grow pt-28 md:pt-36 pb-24 max-w-[1800px] w-full mx-auto px-5 md:px-12">
+    <!-- Header Row -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-line dark:border-darkline">
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-2">CURATED ARCHIVE</p>
+        <h1 class="text-4xl md:text-[56px] font-semibold tracking-[-0.04em] leading-none">
+          All Projects <span id="project-count" class="font-normal text-muted text-2xl md:text-3xl">(0)</span>
+        </h1>
+      </div>
+
+      <!-- View & Ordering Controls -->
+      <div class="flex flex-wrap items-center gap-2 md:gap-3">
+        <!-- View Mode Switcher -->
+        <div class="inline-flex items-center border border-line dark:border-darkline bg-white dark:bg-darkcard p-0.5">
+          <button onclick="setViewMode('grid3')" data-viewmode="grid3" class="vm-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">GRID 3</button>
+          <button onclick="setViewMode('grid4')" data-viewmode="grid4" class="vm-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">GRID 4</button>
+          <button onclick="setViewMode('grid8')" data-viewmode="grid8" class="vm-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">GRID 8</button>
+          <button onclick="setViewMode('bento')" data-viewmode="bento" class="vm-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">BENTO</button>
+          <button onclick="setViewMode('list')" data-viewmode="list" class="vm-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">LIST</button>
+        </div>
+
+        <!-- Grouping & Order Switcher -->
+        <div class="inline-flex items-center border border-line dark:border-darkline bg-white dark:bg-darkcard p-0.5">
+          <button onclick="setOrderMode('curated')" data-ordermode="curated" class="om-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">CURATED</button>
+          <button onclick="setOrderMode('date')" data-ordermode="date" class="om-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">BY DATE</button>
+          <button onclick="setOrderMode('grouped')" data-ordermode="grouped" class="om-btn px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors">GROUPED</button>
+          <button onclick="randomizeProjects()" class="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1" title="Shuffle Order">
+            <span class="material-symbols-outlined text-[14px]">shuffle</span>
+            <span>RANDOMIZE</span>
+          </button>
+        </div>
+
+        <!-- Edit Grid & Placement Power Toggle -->
+        <button id="toggle-grid-editor-btn" onclick="toggleGridEditor()" class="inline-flex items-center gap-1.5 px-3.5 py-2 border border-ink dark:border-zinc-300 text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+          <span class="material-symbols-outlined text-[15px]">tune</span>
+          <span>EDIT GRID</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Industry Filter Bar -->
+    <div id="industry-filter-bar" class="flex flex-wrap items-center gap-2 py-4 border-b border-line dark:border-darkline">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- EDIT GRID / PLACEMENT AUTHORITY PANEL (Collapsible) -->
+    <div id="grid-editor-panel" class="hidden mt-6 p-5 border border-ink dark:border-zinc-600 bg-white dark:bg-darkcard">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-line dark:border-darkline">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.15em]">Grid Layout &amp; Placement Authority</h3>
+          <p class="text-xs text-muted mt-0.5">Switch editorial layout systems, adjust rhythm, and use inline tile controls below to move, resize (1×1, 2×1, 1×2, 2×2), or feature work.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="save-random-order-btn" onclick="commitCurrentOrder()" class="hidden px-3 py-1.5 bg-emerald-600 text-white text-[10px] font-semibold uppercase tracking-widest hover:bg-emerald-700">
+            SAVE SHUFFLED ORDER
+          </button>
+          <button onclick="openStudioDrawer('upload')" class="px-3.5 py-1.5 bg-black text-white dark:bg-white dark:text-black text-[10px] font-semibold uppercase tracking-widest">
+            + UPLOAD PROJECT
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5 pt-4">
+        <!-- Layout Style Presets -->
+        <div class="md:col-span-2">
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-2">Editorial Layout Preset</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="setLayoutPreset('refined-flow')" data-preset="refined-flow" class="preset-btn p-2.5 border text-left transition-all">
+              <div class="text-[10px] font-bold uppercase tracking-wider">Refined Flow</div>
+              <div class="text-[10px] text-muted mt-0.5">4:5 Architectural</div>
+            </button>
+            <button onclick="setLayoutPreset('bold-narrative')" data-preset="bold-narrative" class="preset-btn p-2.5 border text-left transition-all">
+              <div class="text-[10px] font-bold uppercase tracking-wider">Bold Narrative</div>
+              <div class="text-[10px] text-muted mt-0.5">Bento Feature Spans</div>
+            </button>
+            <button onclick="setLayoutPreset('principled-layout')" data-preset="principled-layout" class="preset-btn p-2.5 border text-left transition-all">
+              <div class="text-[10px] font-bold uppercase tracking-wider">Principled</div>
+              <div class="text-[10px] text-muted mt-0.5">Strict Swiss Index</div>
+            </button>
+            <button onclick="setLayoutPreset('refined-alignment')" data-preset="refined-alignment" class="preset-btn p-2.5 border text-left transition-all">
+              <div class="text-[10px] font-bold uppercase tracking-wider">Alignment</div>
+              <div class="text-[10px] text-muted mt-0.5">3:4 Contact Sheet</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gutter Spacing -->
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-2">Grid Gutter Density</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setGutter('4px')" data-gutter="4px" class="gutter-btn py-2 px-2 border text-[10px] font-semibold uppercase tracking-wider">4PX TIGHT</button>
+            <button onclick="setGutter('10px')" data-gutter="10px" class="gutter-btn py-2 px-2 border text-[10px] font-semibold uppercase tracking-wider">10PX SWISS</button>
+            <button onclick="setGutter('24px')" data-gutter="24px" class="gutter-btn py-2 px-2 border text-[10px] font-semibold uppercase tracking-wider">24PX GALLERY</button>
+          </div>
+        </div>
+
+        <!-- Image Hover Treatment -->
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-2">Visual Treatment</label>
+          <button onclick="toggleGrayscale()" id="grayscale-toggle-btn" class="w-full py-2 px-3 border text-[10px] font-semibold uppercase tracking-wider flex items-center justify-between">
+            <span>MONOCHROME HOVER</span>
+            <span id="grayscale-status" class="font-mono">ON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT DISPLAY CONTAINER (Renders Grid 3/4/8, Bento, Grouped, or 3-Column List View) -->
+    <div id="projects-stage" class="mt-8"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: ASSETS (Textures, 3D Presets, Shaders — Future-Ready Showcase)-->
+  <!-- ===================================================================== -->
+  <section id="view-assets" class="page-view hidden flex-grow pt-28 md:pt-36 pb-24 max-w-[1800px] w-full mx-auto px-5 md:px-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-line dark:border-darkline">
+      <div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-2">STUDIO LIBRARY — TEXTURES &amp; 3D PRESETS</p>
+        <h1 class="text-4xl md:text-[56px] font-semibold tracking-[-0.04em] leading-none">
+          Digital Assets <span id="asset-count" class="font-normal text-muted text-2xl md:text-3xl">(0)</span>
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="asset-filter-bar" class="flex flex-wrap gap-1.5"></div>
+        <button id="add-asset-inline-btn" onclick="openStudioDrawer('asset')" class="hidden ml-2 px-4 py-2 bg-black text-white dark:bg-white dark:text-black text-[10px] font-semibold uppercase tracking-[0.14em]">
+          + ADD ASSET
+        </button>
+      </div>
+    </div>
+
+    <div id="assets-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: ABOUT (Manifesto + Finger-Rectangled VIEW PROJECTS Button)    -->
+  <!-- ===================================================================== -->
+  <section id="view-about" class="page-view hidden flex-grow pt-28 md:pt-36 pb-16 max-w-[1800px] w-full mx-auto px-5 md:px-12 flex flex-col justify-between">
+    <div>
+      <div class="pb-6 border-b border-line dark:border-darkline flex justify-between items-end">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-2">PRACTICE &amp; ETHOS</p>
+          <h1 class="text-4xl md:text-[56px] font-semibold tracking-[-0.04em] leading-none">About Studio</h1>
+        </div>
+        <button id="edit-about-inline-btn" onclick="openStudioDrawer('settings')" class="hidden px-3.5 py-2 border border-current text-[10px] font-semibold uppercase tracking-[0.14em]">
+          EDIT BIO
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-12">
+        <div class="lg:col-span-7">
+          <p id="about-statement" class="text-2xl md:text-4xl font-normal tracking-[-0.02em] leading-[1.28]">
+            We craft architectural visual systems, tactile 3D environments, and high-precision digital experiences built on structural clarity and restraint.
+          </p>
+          <p id="about-body" class="mt-8 text-base text-muted leading-relaxed max-w-2xl">
+            Operating independently at the intersection of spatial design, procedural material development, and creative direction. Every project is engineered from first principles—balancing raw material honesty with contemporary digital craft.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="border-t border-ink dark:border-zinc-700 pt-4 grid grid-cols-3 gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-muted">DISCIPLINES</span>
+            <div id="about-disciplines" class="col-span-2 text-sm space-y-1">
+              <div>Art Direction &amp; Brand Architecture</div>
+              <div>3D Visualization &amp; Procedural Shaders</div>
+              <div>Interactive Digital Flagships</div>
+            </div>
+          </div>
+          <div class="border-t border-ink dark:border-zinc-700 pt-4 grid grid-cols-3 gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-muted">LOCATION</span>
+            <div id="about-location" class="col-span-2 text-sm">Cape Town, South Africa — Worldwide</div>
+          </div>
+          <div class="border-t border-ink dark:border-zinc-700 pt-4 grid grid-cols-3 gap-4">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-muted">INQUIRIES</span>
+            <div class="col-span-2 text-sm">
+              <a id="about-email" href="mailto:studio@example.com" class="underline underline-offset-4 hover:opacity-70">studio@example.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finger-Rectangled VIEW PROJECTS Button directly above Footer -->
+    <div class="mt-20 pt-10 border-t border-line dark:border-darkline flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">EXPLORE SELECTED WORKS &amp; ARCHIVE</p>
+      <button onclick="navigate('projects')"
+        class="inline-flex items-center justify-between gap-5 bg-black text-white dark:bg-white dark:text-black px-7 py-3.5 min-w-[204px] h-[48px] text-[11px] font-semibold uppercase tracking-[0.16em] hover:opacity-85 active:scale-[0.99] transition-all group">
+        <span>VIEW PROJECTS</span>
+        <span class="material-symbols-outlined text-[17px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Copyright bottom-far-left, Exact 6 Socials bottom-far-right)  -->
+  <!-- ===================================================================== -->
+  <footer id="main-footer" class="w-full border-t border-line dark:border-darkline transition-colors duration-200 mt-auto">
+    <div class="max-w-[1800px] mx-auto px-5 md:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Bottom-Far-Left: Copyright -->
+      <div class="flex items-center gap-4">
+        <p id="footer-copyright" class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+          © 2026 STUDIO. ALL RIGHTS RESERVED.
+        </p>
+        <button id="remote-unlock-btn" onclick="promptRemotePin()" class="hidden font-mono text-[9px] uppercase tracking-widest opacity-40 hover:opacity-100">
+          [ADMIN]
+        </button>
+      </div>
+
+      <!-- Bottom-Far-Right: LinkedIn, X, YouTube, Instagram, Facebook, Pinterest -->
+      <nav class="flex flex-wrap items-center justify-center md:justify-end gap-5 md:gap-7 font-mono text-[10px] uppercase tracking-[0.18em]">
+        <a id="soc-linkedin" href="https://linkedin.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">LINKEDIN</a>
+        <a id="soc-x" href="https://x.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">X</a>
+        <a id="soc-youtube" href="https://youtube.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">YOUTUBE</a>
+        <a id="soc-instagram" href="https://instagram.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">INSTAGRAM</a>
+        <a id="soc-facebook" href="https://facebook.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">FACEBOOK</a>
+        <a id="soc-pinterest" href="https://pinterest.com" target="_blank" rel="noopener" class="hover:opacity-60 transition-opacity">PINTEREST</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT DETAIL LIGHTBOX MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen max-w-[1440px] mx-auto bg-white dark:bg-darkbg text-ink dark:text-zinc-100 p-6 md:p-12 my-0 md:my-8 border border-line dark:border-darkline">
+      <div class="flex items-center justify-between pb-6 border-b border-line dark:border-darkline">
+        <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <span id="modal-industry">ARCHITECTURE</span>
+          <span>/</span>
+          <span id="modal-year">2026</span>
+          <span>/</span>
+          <span id="modal-group">FEATURED</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="modal-edit-btn" class="hidden px-3.5 py-1.5 border border-current text-[10px] font-semibold uppercase tracking-widest">EDIT PROJECT</button>
+          <button onclick="closeProjectModal()" class="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+        <div class="lg:col-span-8">
+          <h2 id="modal-title" class="text-3xl md:text-5xl font-semibold tracking-[-0.03em]">Project Title</h2>
+          <p id="modal-desc" class="mt-4 text-base text-muted leading-relaxed max-w-2xl"></p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col justify-end gap-2 font-mono text-xs border-t lg:border-t-0 lg:border-l border-line dark:border-darkline pt-4 lg:pt-0 lg:pl-8">
+          <div class="flex justify-between py-1.5 border-b border-line dark:border-darkline">
+            <span class="text-muted">INDUSTRY</span>
+            <span id="modal-meta-industry" class="font-medium"></span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-line dark:border-darkline">
+            <span class="text-muted">YEAR</span>
+            <span id="modal-meta-year" class="font-medium"></span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-line dark:border-darkline">
+            <span class="text-muted">GROUP</span>
+            <span id="modal-meta-group" class="font-medium"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-gallery" class="mt-10 space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STUDIO AUTHORITY DRAWER (Upload, Custom Industries, Assets, Settings) -->
+  <!-- ===================================================================== -->
+  <div id="studio-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-2xl bg-white dark:bg-darkbg text-ink dark:text-zinc-100 h-full overflow-y-auto border-l border-line dark:border-darkline flex flex-col">
+      <!-- Drawer Header -->
+      <div class="sticky top-0 z-10 bg-white dark:bg-darkbg px-6 py-5 border-b border-line dark:border-darkline flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">DISK STORAGE: D:\PORTFOLIO\UPLOADS</span>
+          <h2 class="text-lg font-bold tracking-tight uppercase">Studio Curation &amp; Upload Authority</h2>
+        </div>
+        <button onclick="closeStudioDrawer()" class="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Drawer Tabs -->
+      <div class="flex border-b border-line dark:border-darkline px-6 bg-zinc-50 dark:bg-darkcard">
+        <button onclick="switchDrawerTab('upload')" data-dtab="upload" class="dtab-btn py-3.5 px-4 text-[10px] font-bold uppercase tracking-[0.15em] border-b-2 border-transparent">UPLOAD PROJECT</button>
+        <button onclick="switchDrawerTab('industries')" data-dtab="industries" class="dtab-btn py-3.5 px-4 text-[10px] font-bold uppercase tracking-[0.15em] border-b-2 border-transparent">INDUSTRIES</button>
+        <button onclick="switchDrawerTab('asset')" data-dtab="asset" class="dtab-btn py-3.5 px-4 text-[10px] font-bold uppercase tracking-[0.15em] border-b-2 border-transparent">ASSETS</button>
+        <button onclick="switchDrawerTab('settings')" data-dtab="settings" class="dtab-btn py-3.5 px-4 text-[10px] font-bold uppercase tracking-[0.15em] border-b-2 border-transparent">BRAND &amp; SETTINGS</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-6 flex-grow space-y-6">
+
+        <!-- TAB 1: UPLOAD / EDIT PROJECT -->
+        <form id="form-project" onsubmit="handleProjectSubmit(event)" class="dtab-panel space-y-5">
+          <input type="hidden" id="proj-edit-id" value="" />
+          <div class="flex items-center justify-between">
+            <h3 id="proj-form-heading" class="text-xs font-bold uppercase tracking-widest">New Portfolio Project</h3>
+            <button type="button" id="proj-cancel-edit" onclick="resetProjectForm()" class="hidden text-[10px] font-mono underline">Cancel Edit</button>
+          </div>
+
+          <!-- Cover Image Dropzone -->
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-2">Cover Image * (Saved to D:\Portfolio\uploads)</label>
+            <div id="cover-dropzone" onclick="document.getElementById('proj-cover-file').click()"
+              class="border border-dashed border-zinc-400 dark:border-zinc-600 p-5 text-center cursor-pointer hover:border-black dark:hover:border-white transition-colors">
+              <input type="file" id="proj-cover-file" accept="image/*" class="hidden" onchange="handleCoverSelect(this.files[0])" />
+              <div id="cover-preview-wrap" class="hidden mb-3">
+                <img id="cover-preview-img" src="" class="max-h-48 mx-auto object-cover" />
+              </div>
+              <p class="text-xs font-medium">Click to choose image, drag &amp; drop, or press <kbd class="px-1.5 py-0.5 border text-[10px]">Ctrl+V</kbd></p>
+              <p id="cover-upload-status" class="font-mono text-[10px] text-muted mt-1">Supports PNG, JPG, WEBP, GIF (Full Resolution)</p>
+            </div>
+            <input type="hidden" id="proj-cover-url" required />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Project Name *</label>
+              <input type="text" id="proj-title" required placeholder="e.g. Monolith Pavilion"
+                class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0" />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Year *</label>
+              <input type="text" id="proj-year" required value="2026" placeholder="2026"
+                class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0" />
+            </div>
+          </div>
+
+          <!-- Industry Dropdown + Instant Custom Industry Creator -->
+          <div class="p-4 border border-line dark:border-darkline bg-zinc-50 dark:bg-darkcard space-y-3">
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted">Industry * (Select or Add Your Own)</label>
+            <select id="proj-industry" required
+              class="w-full bg-white dark:bg-darkbg border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0">
+            </select>
+
+            <div class="flex gap-2">
+              <input type="text" id="quick-new-industry" placeholder="Unavailable? Type new industry..."
+                class="flex-grow bg-white dark:bg-darkbg border border-line dark:border-darkline px-3 py-1.5 text-xs focus:border-black dark:focus:border-white focus:ring-0" />
+              <button type="button" onclick="quickAddIndustry()"
+                class="px-3.5 py-1.5 bg-black text-white dark:bg-white dark:text-black text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                + ADD INDUSTRY
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Group / Collection</label>
+              <input type="text" id="proj-group" value="Selected Works" placeholder="e.g. Architectural Series"
+                class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0" />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Bento Grid Span</label>
+              <select id="proj-span"
+                class="w-full bg-white dark:bg-darkbg border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0">
+                <option value="1x1">1×1 Standard Tile</option>
+                <option value="2x1">2×1 Wide Panoramic</option>
+                <option value="1x2">1×2 Tall Editorial</option>
+                <option value="2x2">2×2 Hero Feature</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Project Narrative / Notes</label>
+            <textarea id="proj-desc" rows="3" placeholder="Brief concept, tools used, client context..."
+              class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0"></textarea>
+          </div>
+
+          <!-- Extra Case-Study Gallery Images -->
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Additional Gallery Shots (Optional, Multi-Select)</label>
+            <input type="file" id="proj-gallery-files" accept="image/*" multiple onchange="handleGallerySelect(this.files)"
+              class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:border-0 file:text-[10px] file:font-semibold file:uppercase file:bg-black file:text-white dark:file:bg-white dark:file:text-black" />
+            <div id="gallery-thumbs" class="flex flex-wrap gap-2 mt-2"></div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs cursor-pointer">
+            <input type="checkbox" id="proj-set-hero" class="rounded-none border-zinc-400 text-black focus:ring-0" />
+            <span>Also set this cover as the full-screen Home Page hero image</span>
+          </label>
+
+          <button type="submit" id="proj-submit-btn"
+            class="w-full py-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-[0.18em] hover:opacity-85 transition-opacity">
+            PUBLISH TO PORTFOLIO
+          </button>
+        </form>
+
+        <!-- TAB 2: CUSTOM INDUSTRIES AUTHORITY -->
+        <div id="panel-industries" class="dtab-panel hidden space-y-5">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest">Industry Taxonomy Authority</h3>
+            <p class="text-xs text-muted mt-1">Add, rename, or remove industries available across your upload dropdown and portfolio filters.</p>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="mgr-new-industry" placeholder="Enter new industry name..."
+              class="flex-grow bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm focus:border-black dark:focus:border-white focus:ring-0" />
+            <button onclick="managerAddIndustry()" class="px-5 py-2 bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-widest">
+              ADD
+            </button>
+          </div>
+
+          <div id="industries-manager-list" class="divide-y divide-line dark:divide-darkline border border-line dark:border-darkline"></div>
+        </div>
+
+        <!-- TAB 3: ASSETS UPLOADER (Textures, 3D Presets, Shaders) -->
+        <div id="panel-asset" class="dtab-panel hidden space-y-6">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-widest">Publish Texture / 3D Preset Showcase</h3>
+            <p class="text-xs text-muted mt-1">Showcase materials, procedural shaders, and 3D presets (commerce/checkout intentionally omitted until you are ready).</p>
+          </div>
+
+          <form onsubmit="handleAssetSubmit(event)" class="space-y-4 p-4 border border-line dark:border-darkline">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Preview Render * (Saved to D:\Portfolio\uploads)</label>
+              <input type="file" id="asset-file" accept="image/*" required onchange="handleAssetImageUpload(this.files[0])"
+                class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:border-0 file:text-[10px] file:font-semibold file:uppercase file:bg-black file:text-white dark:file:bg-white dark:file:text-black" />
+              <input type="hidden" id="asset-image-url" required />
+              <p id="asset-upload-status" class="font-mono text-[10px] text-muted mt-1"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Asset Title *</label>
+                <input type="text" id="asset-title" required placeholder="e.g. Brushed Titanium PBR Pack"
+                  class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Category *</label>
+                <select id="asset-category" class="w-full bg-white dark:bg-darkbg border border-line dark:border-darkline px-3 py-2 text-sm">
+                  <option value="Textures">Textures (PBR / 4K-8K)</option>
+                  <option value="3D Presets">3D Presets</option>
+                  <option value="Shaders & Materials">Shaders &amp; Materials</option>
+                  <option value="3D Models & Kitbash">3D Models &amp; Kitbash</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Technical Specs</label>
+                <input type="text" id="asset-specs" placeholder="e.g. 8K EXR / Blender + Octane"
+                  class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Release Year</label>
+                <input type="text" id="asset-year" value="2026"
+                  class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-[0.18em]">
+              ADD TO ASSETS ARCHIVE
+            </button>
+          </form>
+
+          <div id="assets-manager-list" class="space-y-2"></div>
+        </div>
+
+        <!-- TAB 4: BRAND, LOGO, HOME HERO, ABOUT & SOCIAL LINKS -->
+        <form id="form-settings" onsubmit="handleSettingsSubmit(event)" class="dtab-panel hidden space-y-5">
+          <h3 class="text-xs font-bold uppercase tracking-widest">Brand Identity, Home Screen &amp; Socials</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Studio Name</label>
+              <input type="text" id="set-brand-name" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Upload Custom Logo (PNG/SVG)</label>
+              <input type="file" accept="image/*" onchange="handleLogoUpload(this.files[0])"
+                class="w-full text-xs file:mr-2 file:py-1.5 file:px-2.5 file:border-0 file:text-[10px] file:font-semibold file:uppercase file:bg-black file:text-white dark:file:bg-white dark:file:text-black" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Home Full-Screen Background Image</label>
+            <input type="file" accept="image/*" onchange="handleHeroUpload(this.files[0])"
+              class="w-full text-xs file:mr-2 file:py-1.5 file:px-2.5 file:border-0 file:text-[10px] file:font-semibold file:uppercase file:bg-black file:text-white dark:file:bg-white dark:file:text-black" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Home Kicker</label>
+              <input type="text" id="set-home-kicker" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Home Headline</label>
+              <input type="text" id="set-home-headline" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Home Subheadline</label>
+              <textarea id="set-home-subheadline" rows="2" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-line dark:border-darkline space-y-3">
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted">About Page Content</label>
+            <textarea id="set-about-statement" rows="2" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm"></textarea>
+            <textarea id="set-about-body" rows="3" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="set-about-location" placeholder="Location" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+              <input type="email" id="set-about-email" placeholder="Email" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-line dark:border-darkline space-y-2">
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-muted">Footer Social Links (Far-Right)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <input type="url" id="set-soc-linkedin" placeholder="LinkedIn URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+              <input type="url" id="set-soc-x" placeholder="X (Twitter) URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+              <input type="url" id="set-soc-youtube" placeholder="YouTube URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+              <input type="url" id="set-soc-instagram" placeholder="Instagram URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+              <input type="url" id="set-soc-facebook" placeholder="Facebook URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+              <input type="url" id="set-soc-pinterest" placeholder="Pinterest URL" class="bg-transparent border border-line dark:border-darkline px-3 py-1.5" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-line dark:border-darkline grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Footer Copyright</label>
+              <input type="text" id="set-copyright" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">Remote Admin PIN (Optional)</label>
+              <input type="password" id="set-admin-pin" placeholder="Protect edits if exposed online" class="w-full bg-transparent border border-line dark:border-darkline px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-black text-white dark:bg-white dark:text-black text-xs font-bold uppercase tracking-[0.18em]">
+            SAVE ALL SETTINGS TO D:\PORTFOLIO\UPLOADS
+          </button>
+
+          <div class="pt-4 border-t border-line dark:border-darkline flex flex-wrap gap-3">
+            <button type="button" onclick="exportBackupJson()" class="px-4 py-2 border border-current text-[10px] font-semibold uppercase tracking-widest">
+              EXPORT JSON BACKUP
+            </button>
+            <label class="px-4 py-2 border border-current text-[10px] font-semibold uppercase tracking-widest cursor-pointer">
+              IMPORT JSON
+              <input type="file" accept=".json" class="hidden" onchange="importBackupJson(this.files[0])" />
+            </label>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & DISK STORAGE ENGINE (D:\Portfolio\uploads\portfolio-state.json)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      industries: [
+        '3D & CGI',
+        'Architecture',
+        'Industrial Design',
+        'Branding',
+        'Art Direction',
+        'Automotive',
+        'Motion',
+        'Digital'
+      ],
+      settings: {
+        brandName: 'STUDIO',
+        logoUrl: '',
+        heroImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2400&q=85',
+        homeKicker: 'SELECTED ARCHIVE — 2024 / 2026',
+        homeHeadline: 'Spatial Form, 3D Craft & Visual Systems',
+        homeSubheadline: 'Independent design direction, architectural visualization, procedural surfaces, and digital brand architecture.',
+        aboutStatement: 'We craft architectural visual systems, tactile 3D environments, and high-precision digital experiences built on structural clarity and restraint.',
+        aboutBody: 'Operating independently at the intersection of spatial design, procedural material development, and creative direction. Every project is engineered from first principles—balancing raw material honesty with contemporary digital craft.',
+        aboutLocation: 'Cape Town, South Africa — Worldwide',
+        aboutEmail: 'studio@example.com',
+        copyright: '© 2026 STUDIO. ALL RIGHTS RESERVED.',
+        adminPin: '',
+        socials: {
+          linkedin: 'https://linkedin.com',
+          x: 'https://x.com',
+          youtube: 'https://youtube.com',
+          instagram: 'https://instagram.com',
+          facebook: 'https://facebook.com',
+          pinterest: 'https://pinterest.com'
+        }
+      },
+      layout: {
+        viewMode: 'grid3',          // grid3 | grid4 | grid8 | bento | list
+        orderMode: 'curated',       // curated | date | grouped | random
+        preset: 'refined-flow',     // refined-flow | bold-narrative | principled-layout | refined-alignment
+        gutter: '10px',             // 4px | 10px | 24px
+        grayscaleHover: true,
+        theme: 'light'
+      },
+      projects: [
+        {
+          id: 'prj-1',
+          title: 'Monolith Pavilion',
+          industry: 'Architecture',
+          year: '2026',
+          group: 'Spatial Systems',
+          span: '2x2',
+          cover: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
+          gallery: [],
+          desc: 'Raw cast concrete gallery study exploring harsh directional sunlight and acoustic stillness.'
+        },
+        {
+          id: 'prj-2',
+          title: 'Obsidian Chrono 01',
+          industry: 'Industrial Design',
+          year: '2026',
+          group: 'Hardware & Objects',
+          span: '1x1',
+          cover: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
+          gallery: [],
+          desc: 'CNC-milled anodized chassis and minimalist instrumentation interface.'
+        },
+        {
+          id: 'prj-3',
+          title: 'Vortex GT Concept',
+          industry: 'Automotive',
+          year: '2025',
+          group: '3D & Motion',
+          span: '1x2',
+          cover: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+          gallery: [],
+          desc: 'Full CGI studio lighting study highlighting aerodynamic carbon surfaces.'
+        },
+        {
+          id: 'prj-4',
+          title: 'Aether Acoustics',
+          industry: '3D & CGI',
+          year: '2025',
+          group: 'Hardware & Objects',
+          span: '2x1',
+          cover: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80',
+          gallery: [],
+          desc: 'Procedural brushed aluminum shaders and studio product visualization.'
+        },
+        {
+          id: 'prj-5',
+          title: 'Maison Noir Editorial',
+          industry: 'Art Direction',
+          year: '2024',
+          group: 'Identity & Print',
+          span: '1x1',
+          cover: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80',
+          gallery: [],
+          desc: 'Monochrome lookbook direction and Swiss typographic grid system.'
+        },
+        {
+          id: 'prj-6',
+          title: 'Kinetic Void',
+          industry: 'Motion',
+          year: '2024',
+          group: '3D & Motion',
+          span: '1x1',
+          cover: 'https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80',
+          gallery: [],
+          desc: 'Real-time particle simulation and architectural light projection.'
+        }
+      ],
+      assets: [
+        {
+          id: 'ast-1',
+          title: 'Raw Board-Formed Concrete PBR',
+          category: 'Textures',
+          specs: '8K PNG / Albedo, Normal, Roughness, Displacement',
+          year: '2026',
+          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80'
+        },
+        {
+          id: 'ast-2',
+          title: 'Brushed Anodized Titanium Shader',
+          category: 'Shaders & Materials',
+          specs: 'Blender 4.x / Cycles & Octane Node Group',
+          year: '2026',
+          image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1200&q=80'
+        },
+        {
+          id: 'ast-3',
+          title: 'Architectural Studio Light Rig v2',
+          category: '3D Presets',
+          specs: 'HDRI + Area Light Presets for Product & Auto',
+          year: '2025',
+          image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=1200&q=80'
+        }
+      ]
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    let currentPage = 'home';
+    let selectedIndustryFilter = 'ALL';
+    let selectedAssetFilter = 'ALL';
+    let gridEditMode = false;
+    let workingProjects = [];
+    let pendingGalleryUrls = [];
+    let isAuthorized = true;
+    let serverAvailable = false;
+    let adminPinSession = sessionStorage.getItem('studio_admin_pin') || '';
+    let saveTimer = null;
+
+    // =========================================================================
+    // BOOTSTRAP & SERVER SYNC
+    // =========================================================================
+    async function initApp() {
+      try {
+        const res = await fetch('/api/state', {
+          headers: adminPinSession ? { 'X-Admin-Pin': adminPinSession } : {}
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          serverAvailable = true;
+          isAuthorized = Boolean(payload.isAuthorized);
+          if (payload.exists && payload.state) {
+            state = mergeDeep(structuredClone(DEFAULT_STATE), payload.state);
+          } else if (isAuthorized) {
+            // First launch: initialize portfolio-state.json on D:\Portfolio\uploads
+            await persistToDisk(true);
+          }
+          setSyncStatus('D:\\PORTFOLIO\\UPLOADS', 'emerald');
+        } else {
+          throw new Error('Server unavailable');
+        }
+      } catch (err) {
+        serverAvailable = false;
+        isAuthorized = true;
+        const cached = localStorage.getItem('studio_portfolio_fallback');
+        if (cached) {
+          try { state = mergeDeep(structuredClone(DEFAULT_STATE), JSON.parse(cached)); } catch (_) {}
+        }
+        setSyncStatus('BROWSER MODE (RUN server.py)', 'amber');
+      }
+
+      applyTheme(state.layout.theme || 'light');
+      applyAuthUI();
+      workingProjects = [...state.projects];
+      renderAll();
+    }
+
+    function mergeDeep(target, source) {
+      for (const key of Object.keys(source || {})) {
+        if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+          target[key] = mergeDeep(target[key] || {}, source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+
+    function setSyncStatus(text, color) {
+      const badge = document.getElementById('sync-badge');
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      badge.classList.remove('hidden');
+      label.textContent = text;
+      dot.className = `w-1.5 h-1.5 rounded-full ${color === 'emerald' ? 'bg-emerald-500' : color === 'amber' ? 'bg-amber-500' : 'bg-red-500'}`;
+    }
+
+    function scheduleSave() {
+      localStorage.setItem('studio_portfolio_fallback', JSON.stringify(state));
+      if (!serverAvailable || !isAuthorized) return;
+      setSyncStatus('SAVING TO D:\\...', 'amber');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => persistToDisk(false), 300);
+    }
+
+    async function persistToDisk(silent) {
+      if (!serverAvailable || !isAuthorized) return;
+      try {
+        const res = await fetch('/api/state', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(adminPinSession ? { 'X-Admin-Pin': adminPinSession } : {})
+          },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('Save rejected');
+        setSyncStatus('SAVED TO D:\\PORTFOLIO\\UPLOADS', 'emerald');
+      } catch (err) {
+        if (!silent) setSyncStatus('SAVE ERROR', 'red');
+      }
+    }
+
+    async function uploadFileToDisk(file) {
+      if (!file) return null;
+      if (!serverAvailable) {
+        // Fallback DataURL when opened without server.py
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+      }
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': file.type || 'application/octet-stream',
+          'X-Filename': encodeURIComponent(file.name),
+          ...(adminPinSession ? { 'X-Admin-Pin': adminPinSession } : {})
+        },
+        body: file
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Upload failed');
+      }
+      return data.url;
+    }
+
+    function applyAuthUI() {
+      const adminBtn = document.getElementById('studio-admin-btn');
+      const editGridBtn = document.getElementById('toggle-grid-editor-btn');
+      const addAssetBtn = document.getElementById('add-asset-inline-btn');
+      const editAboutBtn = document.getElementById('edit-about-inline-btn');
+      const unlockBtn = document.getElementById('remote-unlock-btn');
+
+      if (isAuthorized) {
+        adminBtn.classList.remove('hidden');
+        adminBtn.classList.add('inline-flex');
+        editGridBtn.classList.remove('hidden');
+        addAssetBtn.classList.remove('hidden');
+        editAboutBtn.classList.remove('hidden');
+        unlockBtn.classList.add('hidden');
+      } else {
+        adminBtn.classList.add('hidden');
+        editGridBtn.classList.add('hidden');
+        addAssetBtn.classList.add('hidden');
+        editAboutBtn.classList.add('hidden');
+        unlockBtn.classList.remove('hidden');
+      }
+    }
+
+    async function promptRemotePin() {
+      const pin = prompt('Enter Studio Admin PIN:');
+      if (!pin) return;
+      adminPinSession = pin.trim();
+      sessionStorage.setItem('studio_admin_pin', adminPinSession);
+      await initApp();
+      if (!isAuthorized) alert('Incorrect PIN.');
+    }
+
+    // =========================================================================
+    // NAVIGATION & THEME
+    // =========================================================================
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${page}`).classList.remove('hidden');
+
+      const header = document.getElementById('main-header');
+      const footer = document.getElementById('main-footer');
+
+      if (page === 'home') {
+        header.classList.add('text-white', 'bg-transparent');
+        header.classList.remove('bg-surface/95', 'dark:bg-darkbg/95', 'backdrop-blur-md', 'border-line', 'dark:border-darkline');
+        footer.classList.add('bg-black', 'text-zinc-400', 'border-zinc-900');
+        footer.classList.remove('bg-surface', 'dark:bg-darkbg');
+      } else {
+        header.classList.remove('text-white', 'bg-transparent');
+        header.classList.add('bg-surface/95', 'dark:bg-darkbg/95', 'backdrop-blur-md', 'border-line', 'dark:border-darkline');
+        footer.classList.remove('bg-black', 'text-zinc-400', 'border-zinc-900');
+        footer.classList.add('bg-surface', 'dark:bg-darkbg');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === page;
+        btn.classList.toggle('border-current', active);
+        btn.classList.toggle('opacity-100', active);
+        btn.classList.toggle('opacity-60', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      const next = state.layout.theme === 'dark' ? 'light' : 'dark';
+      state.layout.theme = next;
+      applyTheme(next);
+      scheduleSave();
+    }
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        icon.textContent = 'light_mode';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = 'dark_mode';
+      }
+    }
+
+    // =========================================================================
+    // RENDERING PIPELINE
+    // =========================================================================
+    function renderAll() {
+      renderBrandAndContent();
+      renderIndustryFilters();
+      renderProjects();
+      renderAssets();
+      updateLayoutControlStates();
+    }
+
+    function renderBrandAndContent() {
+      const s = state.settings;
+      document.getElementById('brand-name-display').textContent = s.brandName || 'STUDIO';
+
+      const logoBox = document.getElementById('brand-logo-container');
+      if (s.logoUrl) {
+        logoBox.innerHTML = `<img src="${s.logoUrl}" alt="${escapeHtml(s.brandName)}" class="w-7 h-7 object-contain" />`;
+      } else {
+        logoBox.innerHTML = `
+          <svg viewBox="0 0 32 32" class="w-6 h-6 stroke-current fill-none" stroke-width="2.2">
+            <rect x="3" y="3" width="26" height="26" />
+            <line x1="3" y1="16" x2="29" y2="16" />
+            <line x1="16" y1="3" x2="16" y2="29" />
+            <rect x="16" y="3" width="13" height="13" class="fill-current" />
+          </svg>`;
+      }
+
+      // Home Hero
+      document.getElementById('home-hero-bg').style.backgroundImage = `url('${s.heroImage}')`;
+      document.getElementById('home-kicker').textContent = s.homeKicker;
+      document.getElementById('home-headline').textContent = s.homeHeadline;
+      document.getElementById('home-subheadline').textContent = s.homeSubheadline;
+
+      // About
+      document.getElementById('about-statement').textContent = s.aboutStatement;
+      document.getElementById('about-body').textContent = s.aboutBody;
+      document.getElementById('about-location').textContent = s.aboutLocation;
+      const emailEl = document.getElementById('about-email');
+      emailEl.textContent = s.aboutEmail;
+      emailEl.href = `mailto:${s.aboutEmail}`;
+
+      // Footer
+      document.getElementById('footer-copyright').textContent = s.copyright;
+      const soc = s.socials || {};
+      document.getElementById('soc-linkedin').href = soc.linkedin || '#';
+      document.getElementById('soc-x').href = soc.x || '#';
+      document.getElementById('soc-youtube').href = soc.youtube || '#';
+      document.getElementById('soc-instagram').href = soc.instagram || '#';
+      document.getElementById('soc-facebook').href = soc.facebook || '#';
+      document.getElementById('soc-pinterest').href = soc.pinterest || '#';
+
+      navigate(currentPage);
+    }
+
+    function renderIndustryFilters() {
+      const bar = document.getElementById('industry-filter-bar');
+      const allIndustries = ['ALL', ...state.industries];
+      bar.innerHTML = allIndustries.map(ind => {
+        const active = selectedIndustryFilter === ind;
+        return `
+          <button onclick="filterByIndustry('${escapeAttr(ind)}')"
+            class="px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors ${
+              active
+                ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
+                : 'border-line dark:border-darkline text-muted hover:text-ink dark:hover:text-white'
+            }">
+            ${escapeHtml(ind)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByIndustry(ind) {
+      selectedIndustryFilter = ind;
+      renderIndustryFilters();
+      renderProjects();
+    }
+
+    // =========================================================================
+    // PROJECTS: GRID VIEWS, BENTO, LIST VIEW, GROUPING & RANDOMIZE
+    // =========================================================================
+    function setViewMode(mode) {
+      state.layout.viewMode = mode;
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function setOrderMode(mode) {
+      state.layout.orderMode = mode;
+      document.getElementById('save-random-order-btn').classList.add('hidden');
+      if (mode === 'curated') {
+        workingProjects = [...state.projects];
+      }
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function randomizeProjects() {
+      state.layout.orderMode = 'random';
+      const copy = [...state.projects];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      workingProjects = copy;
+      updateLayoutControlStates();
+      if (isAuthorized) {
+        document.getElementById('save-random-order-btn').classList.remove('hidden');
+      }
+      renderProjects();
+    }
+
+    function commitCurrentOrder() {
+      state.projects = [...workingProjects];
+      state.layout.orderMode = 'curated';
+      document.getElementById('save-random-order-btn').classList.add('hidden');
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function toggleGridEditor() {
+      gridEditMode = !gridEditMode;
+      const panel = document.getElementById('grid-editor-panel');
+      panel.classList.toggle('hidden', !gridEditMode);
+      renderProjects();
+    }
+
+    function setLayoutPreset(preset) {
+      state.layout.preset = preset;
+      if (preset === 'bold-narrative') state.layout.viewMode = 'bento';
+      if (preset === 'principled-layout') state.layout.viewMode = 'list';
+      if (preset === 'refined-alignment') state.layout.viewMode = 'grid4';
+      if (preset === 'refined-flow' && state.layout.viewMode === 'list') state.layout.viewMode = 'grid3';
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function setGutter(val) {
+      state.layout.gutter = val;
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function toggleGrayscale() {
+      state.layout.grayscaleHover = !state.layout.grayscaleHover;
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function updateLayoutControlStates() {
+      const { viewMode, orderMode, preset, gutter, grayscaleHover } = state.layout;
+
+      document.querySelectorAll('.vm-btn').forEach(b => {
+        const active = b.dataset.viewmode === viewMode;
+        b.classList.toggle('bg-black', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('dark:bg-white', active);
+        b.classList.toggle('dark:text-black', active);
+      });
+
+      document.querySelectorAll('.om-btn').forEach(b => {
+        const active = b.dataset.ordermode === orderMode;
+        b.classList.toggle('bg-black', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('dark:bg-white', active);
+        b.classList.toggle('dark:text-black', active);
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const active = b.dataset.preset === preset;
+        b.classList.toggle('border-black', active);
+        b.classList.toggle('dark:border-white', active);
+        b.classList.toggle('bg-zinc-100', active);
+        b.classList.toggle('dark:bg-zinc-800', active);
+        b.classList.toggle('border-line', !active);
+        b.classList.toggle('dark:border-darkline', !active);
+      });
+
+      document.querySelectorAll('.gutter-btn').forEach(b => {
+        const active = b.dataset.gutter === gutter;
+        b.classList.toggle('bg-black', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('dark:bg-white', active);
+        b.classList.toggle('dark:text-black', active);
+      });
+
+      document.getElementById('grayscale-status').textContent = grayscaleHover ? 'ON' : 'OFF';
+    }
+
+    function getDisplayProjects() {
+      let list = state.layout.orderMode === 'random' ? [...workingProjects] : [...state.projects];
+      if (selectedIndustryFilter !== 'ALL') {
+        list = list.filter(p => p.industry === selectedIndustryFilter);
+      }
+      if (state.layout.orderMode === 'date') {
+        list.sort((a, b) => String(b.year).localeCompare(String(a.year)));
+      }
+      return list;
+    }
+
+    function renderProjects() {
+      const stage = document.getElementById('projects-stage');
+      const items = getDisplayProjects();
+      document.getElementById('project-count').textContent = `(${items.length})`;
+
+      if (items.length === 0) {
+        stage.innerHTML = `
+          <div class="py-24 text-center border border-dashed border-line dark:border-darkline">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted">No projects match this filter yet.</p>
+          </div>`;
+        return;
+      }
+
+      const { viewMode, orderMode } = state.layout;
+
+      // LIST VIEW (Exact 3 Columns: Project [Thumbnail + Name], Industry, Year)
+      if (viewMode === 'list') {
+        stage.innerHTML = renderListTable(items);
+        return;
+      }
+
+      // GROUPED BY DATE OR GROUPED BY COLLECTION
+      if (orderMode === 'date' || orderMode === 'grouped') {
+        const keyFn = orderMode === 'date' ? (p => p.year || 'Undated') : (p => p.group || 'General');
+        const groups = {};
+        items.forEach(item => {
+          const k = keyFn(item);
+          if (!groups[k]) groups[k] = [];
+          groups[k].push(item);
+        });
+
+        const keys = orderMode === 'date'
+          ? Object.keys(groups).sort((a, b) => b.localeCompare(a))
+          : Object.keys(groups);
+
+        stage.innerHTML = keys.map(groupName => `
+          <div class="mb-14">
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-line dark:border-darkline">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-[0.2em]">${escapeHtml(groupName)}</h2>
+              <span class="font-mono text-[10px] text-muted">${groups[groupName].length} WORKS</span>
+            </div>
+            ${renderGridMarkup(groups[groupName])}
+          </div>
+        `).join('');
+        return;
+      }
+
+      // STANDARD CURATED / RANDOMIZED GRID
+      stage.innerHTML = renderGridMarkup(items);
+    }
+
+    function renderListTable(items) {
+      return `
+        <div class="w-full">
+          <!-- 3-Column Header: Project | Industry | Year -->
+          <div class="grid grid-cols-12 gap-4 pb-3 border-b border-ink dark:border-zinc-600 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            <div class="col-span-6 md:col-span-7">PROJECT</div>
+            <div class="col-span-4 md:col-span-3">INDUSTRY</div>
+            <div class="col-span-2 text-right">YEAR</div>
+          </div>
+
+          <div class="divide-y divide-line dark:divide-darkline">
+            ${items.map(p => `
+              <div onclick="openProjectModal('${p.id}')"
+                class="grid grid-cols-12 gap-4 py-4 items-center group cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition-colors px-1">
+                <!-- Project Thumbnail + Name -->
+                <div class="col-span-6 md:col-span-7 flex items-center gap-4 min-w-0">
+                  <div class="w-16 h-12 md:w-20 md:h-14 shrink-0 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+                    <img src="${p.cover}" alt="${escapeHtml(p.title)}"
+                      class="w-full h-full object-cover ${state.layout.grayscaleHover ? 'grayscale group-hover:grayscale-0' : ''} transition-all duration-300" />
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-sm md:text-lg font-medium tracking-tight truncate group-hover:translate-x-1 transition-transform">${escapeHtml(p.title)}</h3>
+                    ${gridEditMode && isAuthorized ? `<span class="font-mono text-[9px] text-muted uppercase">${escapeHtml(p.group || '')}</span>` : ''}
+                  </div>
+                </div>
+
+                <!-- Industry -->
+                <div class="col-span-4 md:col-span-3 text-xs md:text-sm text-muted truncate">
+                  ${escapeHtml(p.industry)}
+                </div>
+
+                <!-- Year + Quick Actions -->
+                <div class="col-span-2 flex items-center justify-end gap-2 font-mono text-xs md:text-sm">
+                  <span>${escapeHtml(p.year)}</span>
+                  ${gridEditMode && isAuthorized ? `
+                    <button onclick="event.stopPropagation(); editProject('${p.id}')" class="p-1 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black" title="Edit">
+                      <span class="material-symbols-outlined text-[14px]">edit</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGridMarkup(items) {
+      const { viewMode, preset, gutter, grayscaleHover } = state.layout;
+      let gridClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+      if (viewMode === 'grid4') gridClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+      if (viewMode === 'grid8') gridClass = 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8';
+      if (viewMode === 'bento') gridClass = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[290px]';
+
+      const aspectClass =
+        viewMode === 'bento' ? 'h-full' :
+        preset === 'refined-alignment' || viewMode === 'grid8' ? 'aspect-[3/4]' :
+        'aspect-[4/5]';
+
+      return `
+        <div class="${gridClass}" style="gap: ${gutter};">
+          ${items.map(p => {
+            const spanClass = viewMode === 'bento' ? getBentoSpanClass(p.span) : '';
+            const isHero = state.settings.heroImage === p.cover;
+            return `
+              <article onclick="openProjectModal('${p.id}')"
+                class="${spanClass} group relative flex flex-col overflow-hidden bg-zinc-100 dark:bg-darkcard cursor-pointer">
+                <div class="relative w-full ${aspectClass} overflow-hidden">
+                  <img src="${p.cover}" alt="${escapeHtml(p.title)}"
+                    class="w-full h-full object-cover ${grayscaleHover ? 'grayscale group-hover:grayscale-0' : ''} transition-all duration-500 group-hover:scale-[1.03]" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                  <!-- Hover Caption Overlay -->
+                  <div class="absolute bottom-4 left-4 right-4 z-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                    <h3 class="${viewMode === 'grid8' ? 'text-xs' : 'text-base md:text-lg'} font-semibold tracking-tight leading-snug truncate">${escapeHtml(p.title)}</h3>
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-white/80 mt-0.5 truncate">${escapeHtml(p.industry)} — ${escapeHtml(p.year)}</p>
+                  </div>
+
+                  <!-- Inline Grid Placement & Curation Controls (Active when EDIT GRID is toggled) -->
+                  ${gridEditMode && isAuthorized ? `
+                    <div onclick="event.stopPropagation()" class="absolute top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-1 bg-black/85 text-white p-1.5 backdrop-blur-xs">
+                      <div class="flex items-center gap-1">
+                        <button onclick="moveProject('${p.id}', -1)" class="px-1.5 py-0.5 hover:bg-white hover:text-black text-[10px] font-mono" title="Move Earlier">←</button>
+                        <button onclick="moveProject('${p.id}', 1)" class="px-1.5 py-0.5 hover:bg-white hover:text-black text-[10px] font-mono" title="Move Later">→</button>
+                        <button onclick="cycleProjectSpan('${p.id}')" class="px-1.5 py-0.5 border border-white/30 hover:bg-white hover:text-black text-[9px] font-mono" title="Change Bento Tile Size">${p.span || '1x1'}</button>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button onclick="setHeroFromProject('${p.id}')" class="px-1.5 py-0.5 ${isHero ? 'bg-amber-400 text-black' : 'hover:bg-white hover:text-black'} text-[9px] font-mono" title="Set as Home Fullscreen Image">★</button>
+                        <button onclick="editProject('${p.id}')" class="px-1.5 py-0.5 hover:bg-white hover:text-black text-[9px] font-mono" title="Edit">EDIT</button>
+                        <button onclick="deleteProject('${p.id}')" class="px-1.5 py-0.5 hover:bg-red-600 text-[9px] font-mono" title="Delete">✕</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                ${viewMode !== 'bento' && viewMode !== 'grid8' ? `
+                  <div class="py-3 px-1 flex items-baseline justify-between gap-3 bg-surface dark:bg-darkbg">
+                    <h3 class="text-sm font-medium tracking-tight truncate">${escapeHtml(p.title)}</h3>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-muted shrink-0">${escapeHtml(p.industry)} · ${escapeHtml(p.year)}</span>
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function getBentoSpanClass(span) {
+      switch (span) {
+        case '2x2': return 'sm:col-span-2 sm:row-span-2';
+        case '2x1': return 'sm:col-span-2 sm:row-span-1';
+        case '1x2': return 'sm:col-span-1 sm:row-span-2';
+        default: return 'col-span-1 row-span-1';
+      }
+    }
+
+    function moveProject(id, dir) {
+      const idx = state.projects.findIndex(p => p.id === id);
+      const next = idx + dir;
+      if (idx < 0 || next < 0 || next >= state.projects.length) return;
+      [state.projects[idx], state.projects[next]] = [state.projects[next], state.projects[idx]];
+      state.layout.orderMode = 'curated';
+      workingProjects = [...state.projects];
+      renderProjects();
+      scheduleSave();
+    }
+
+    function cycleProjectSpan(id) {
+      const order = ['1x1', '2x1', '1x2', '2x2'];
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      const next = order[(order.indexOf(p.span || '1x1') + 1) % order.length];
+      p.span = next;
+      state.layout.viewMode = 'bento';
+      updateLayoutControlStates();
+      renderProjects();
+      scheduleSave();
+    }
+
+    function setHeroFromProject(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      state.settings.heroImage = p.cover;
+      renderBrandAndContent();
+      renderProjects();
+      scheduleSave();
+    }
+
+    async function deleteProject(id) {
+      if (!confirm('Remove this project from your portfolio?')) return;
+      const target = state.projects.find(p => p.id === id);
+      state.projects = state.projects.filter(p => p.id !== id);
+      workingProjects = [...state.projects];
+      renderProjects();
+      scheduleSave();
+
+      if (target && serverAvailable && target.cover.startsWith('/uploads/')) {
+        fetch('/api/delete-file', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(adminPinSession ? { 'X-Admin-Pin': adminPinSession } : {})
+          },
+          body: JSON.stringify({ url: target.cover })
+        }).catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // PROJECT DETAIL MODAL
+    // =========================================================================
+    function openProjectModal(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-industry').textContent = p.industry;
+      document.getElementById('modal-year').textContent = p.year;
+      document.getElementById('modal-group').textContent = p.group || 'Archive';
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc || '';
+      document.getElementById('modal-meta-industry').textContent = p.industry;
+      document.getElementById('modal-meta-year').textContent = p.year;
+      document.getElementById('modal-meta-group').textContent = p.group || 'Archive';
+
+      const editBtn = document.getElementById('modal-edit-btn');
+      if (isAuthorized) {
+        editBtn.classList.remove('hidden');
+        editBtn.onclick = () => { closeProjectModal(); editProject(p.id); };
+      } else {
+        editBtn.classList.add('hidden');
+      }
+
+      const imgs = [p.cover, ...(p.gallery || [])];
+      document.getElementById('modal-gallery').innerHTML = imgs.map(src => `
+        <div class="w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+          <img src="${src}" alt="${escapeHtml(p.title)}" class="w-full max-h-[82vh] object-contain mx-auto" />
+        </div>
+      `).join('');
+
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ASSETS PAGE (Textures, 3D Presets, Shaders — No Commerce Yet)
+    // =========================================================================
+    function renderAssets() {
+      const categories = ['ALL', 'Textures', '3D Presets', 'Shaders & Materials', '3D Models & Kitbash'];
+      document.getElementById('asset-filter-bar').innerHTML = categories.map(cat => {
+        const active = selectedAssetFilter === cat;
+        return `
+          <button onclick="selectedAssetFilter='${cat}'; renderAssets();"
+            class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] border transition-colors ${
+              active
+                ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
+                : 'border-line dark:border-darkline text-muted hover:text-ink dark:hover:text-white'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const list = selectedAssetFilter === 'ALL'
+        ? state.assets
+        : state.assets.filter(a => a.category === selectedAssetFilter);
+
+      document.getElementById('asset-count').textContent = `(${list.length})`;
+      document.getElementById('assets-grid').innerHTML = list.map(a => `
+        <div class="border border-line dark:border-darkline bg-white dark:bg-darkcard flex flex-col justify-between group">
+          <div>
+            <div class="aspect-square overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+              <img src="${a.image}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
+                <span>${escapeHtml(a.category)}</span>
+                <span>${escapeHtml(a.year)}</span>
+              </div>
+              <h3 class="text-base font-semibold tracking-tight">${escapeHtml(a.title)}</h3>
+              <p class="font-mono text-[11px] text-muted mt-2">${escapeHtml(a.specs || '')}</p>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-line dark:border-darkline flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
+            <span>ARCHIVE PREVIEW</span>
+            ${isAuthorized ? `<button onclick="deleteAsset('${a.id}')" class="text-red-500 hover:underline">REMOVE</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function handleAssetImageUpload(file) {
+      if (!file) return;
+      const status = document.getElementById('asset-upload-status');
+      status.textContent = 'Uploading to D:\\Portfolio\\uploads...';
+      try {
+        const url = await uploadFileToDisk(file);
+        document.getElementById('asset-image-url').value = url;
+        status.textContent = `Saved: ${url}`;
+      } catch (err) {
+        status.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    function handleAssetSubmit(e) {
+      e.preventDefault();
+      const image = document.getElementById('asset-image-url').value;
+      if (!image) return alert('Please upload an asset preview image first.');
+      state.assets.unshift({
+        id: 'ast-' + Date.now(),
+        title: document.getElementById('asset-title').value.trim(),
+        category: document.getElementById('asset-category').value,
+        specs: document.getElementById('asset-specs').value.trim(),
+        year: document.getElementById('asset-year').value.trim() || '2026',
+        image
+      });
+      e.target.reset();
+      document.getElementById('asset-image-url').value = '';
+      document.getElementById('asset-upload-status').textContent = '';
+      renderAssets();
+      renderDrawerManagers();
+      scheduleSave();
+      closeStudioDrawer();
+      navigate('assets');
+    }
+
+    function deleteAsset(id) {
+      state.assets = state.assets.filter(a => a.id !== id);
+      renderAssets();
+      renderDrawerManagers();
+      scheduleSave();
+    }
+
+    // =========================================================================
+    // STUDIO DRAWER: UPLOAD, CUSTOM INDUSTRIES & SETTINGS
+    // =========================================================================
+    function openStudioDrawer(tab = 'upload') {
+      if (!isAuthorized) return;
+      populateIndustrySelect();
+      populateSettingsForm();
+      renderDrawerManagers();
+      switchDrawerTab(tab);
+      document.getElementById('studio-drawer').classList.remove('hidden');
+    }
+
+    function closeStudioDrawer() {
+      document.getElementById('studio-drawer').classList.add('hidden');
+    }
+
+    function switchDrawerTab(tab) {
+      document.querySelectorAll('.dtab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.dtab-btn').forEach(b => {
+        const active = b.dataset.dtab === tab;
+        b.classList.toggle('border-black', active);
+        b.classList.toggle('dark:border-white', active);
+        b.classList.toggle('opacity-100', active);
+        b.classList.toggle('opacity-55', !active);
+      });
+      const panelId = tab === 'upload' ? 'form-project' : tab === 'settings' ? 'form-settings' : `panel-${tab}`;
+      document.getElementById(panelId).classList.remove('hidden');
+    }
+
+    function populateIndustrySelect(selectedVal) {
+      const sel = document.getElementById('proj-industry');
+      sel.innerHTML = state.industries.map(ind =>
+        `<option value="${escapeAttr(ind)}" ${ind === selectedVal ? 'selected' : ''}>${escapeHtml(ind)}</option>`
+      ).join('');
+    }
+
+    function quickAddIndustry() {
+      const input = document.getElementById('quick-new-industry');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.industries.includes(val)) {
+        state.industries.push(val);
+        renderIndustryFilters();
+        renderDrawerManagers();
+        scheduleSave();
+      }
+      populateIndustrySelect(val);
+      input.value = '';
+    }
+
+    function managerAddIndustry() {
+      const input = document.getElementById('mgr-new-industry');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.industries.includes(val)) {
+        state.industries.push(val);
+        renderIndustryFilters();
+        populateIndustrySelect(val);
+        renderDrawerManagers();
+        scheduleSave();
+      }
+      input.value = '';
+    }
+
+    function removeIndustry(ind) {
+      if (state.industries.length <= 1) return alert('Keep at least one industry.');
+      state.industries = state.industries.filter(i => i !== ind);
+      if (selectedIndustryFilter === ind) selectedIndustryFilter = 'ALL';
+      renderIndustryFilters();
+      populateIndustrySelect();
+      renderDrawerManagers();
+      scheduleSave();
+    }
+
+    function renderDrawerManagers() {
+      document.getElementById('industries-manager-list').innerHTML = state.industries.map(ind => `
+        <div class="flex items-center justify-between px-4 py-2.5 text-sm">
+          <span>${escapeHtml(ind)}</span>
+          <button onclick="removeIndustry('${escapeAttr(ind)}')" class="font-mono text-[10px] uppercase text-red-500 hover:underline">REMOVE</button>
+        </div>
+      `).join('');
+    }
+
+    async function handleCoverSelect(file) {
+      if (!file) return;
+      const status = document.getElementById('cover-upload-status');
+      status.textContent = 'Streaming file to D:\\Portfolio\\uploads...';
+      try {
+        const url = await uploadFileToDisk(file);
+        document.getElementById('proj-cover-url').value = url;
+        document.getElementById('cover-preview-img').src = url;
+        document.getElementById('cover-preview-wrap').classList.remove('hidden');
+        status.textContent = `Saved to disk: ${url}`;
+      } catch (err) {
+        status.textContent = `Upload failed: ${err.message}`;
+      }
+    }
+
+    async function handleGallerySelect(files) {
+      if (!files || !files.length) return;
+      const thumbs = document.getElementById('gallery-thumbs');
+      for (const file of files) {
+        const url = await uploadFileToDisk(file);
+        if (url) {
+          pendingGalleryUrls.push(url);
+          thumbs.innerHTML += `<img src="${url}" class="w-14 h-14 object-cover border border-line" />`;
+        }
+      }
+    }
+
+    function handleProjectSubmit(e) {
+      e.preventDefault();
+      const cover = document.getElementById('proj-cover-url').value;
+      if (!cover) return alert('Please upload or paste a cover image first.');
+
+      const editId = document.getElementById('proj-edit-id').value;
+      const entry = {
+        id: editId || 'prj-' + Date.now(),
+        title: document.getElementById('proj-title').value.trim(),
+        industry: document.getElementById('proj-industry').value,
+        year: document.getElementById('proj-year').value.trim() || '2026',
+        group: document.getElementById('proj-group').value.trim() || 'Selected Works',
+        span: document.getElementById('proj-span').value,
+        desc: document.getElementById('proj-desc').value.trim(),
+        cover,
+        gallery: [...pendingGalleryUrls]
+      };
+
+      if (editId) {
+        const idx = state.projects.findIndex(p => p.id === editId);
+        if (idx >= 0) state.projects[idx] = entry;
+      } else {
+        state.projects.unshift(entry);
+      }
+
+      if (document.getElementById('proj-set-hero').checked) {
+        state.settings.heroImage = cover;
+      }
+
+      workingProjects = [...state.projects];
+      resetProjectForm();
+      renderAll();
+      scheduleSave();
+      closeStudioDrawer();
+      navigate('projects');
+    }
+
+    function editProject(id) {
+      const p = state.projects.find(item => item.id === id);
+      if (!p) return;
+      openStudioDrawer('upload');
+      document.getElementById('proj-edit-id').value = p.id;
+      document.getElementById('proj-form-heading').textContent = `Edit Project — ${p.title}`;
+      document.getElementById('proj-cancel-edit').classList.remove('hidden');
+      document.getElementById('proj-submit-btn').textContent = 'SAVE PROJECT CHANGES';
+
+      document.getElementById('proj-title').value = p.title;
+      document.getElementById('proj-year').value = p.year;
+      populateIndustrySelect(p.industry);
+      document.getElementById('proj-group').value = p.group || '';
+      document.getElementById('proj-span').value = p.span || '1x1';
+      document.getElementById('proj-desc').value = p.desc || '';
+      document.getElementById('proj-cover-url').value = p.cover;
+      document.getElementById('cover-preview-img').src = p.cover;
+      document.getElementById('cover-preview-wrap').classList.remove('hidden');
+
+      pendingGalleryUrls = [...(p.gallery || [])];
+      document.getElementById('gallery-thumbs').innerHTML = pendingGalleryUrls
+        .map(u => `<img src="${u}" class="w-14 h-14 object-cover border border-line" />`)
+        .join('');
+    }
+
+    function resetProjectForm() {
+      document.getElementById('form-project').reset();
+      document.getElementById('proj-edit-id').value = '';
+      document.getElementById('proj-cover-url').value = '';
+      document.getElementById('proj-form-heading').textContent = 'New Portfolio Project';
+      document.getElementById('proj-cancel-edit').classList.add('hidden');
+      document.getElementById('proj-submit-btn').textContent = 'PUBLISH TO PORTFOLIO';
+      document.getElementById('cover-preview-wrap').classList.add('hidden');
+      document.getElementById('gallery-thumbs').innerHTML = '';
+      pendingGalleryUrls = [];
+    }
+
+    // Settings Handlers
+    function populateSettingsForm() {
+      const s = state.settings;
+      document.getElementById('set-brand-name').value = s.brandName || '';
+      document.getElementById('set-home-kicker').value = s.homeKicker || '';
+      document.getElementById('set-home-headline').value = s.homeHeadline || '';
+      document.getElementById('set-home-subheadline').value = s.homeSubheadline || '';
+      document.getElementById('set-about-statement').value = s.aboutStatement || '';
+      document.getElementById('set-about-body').value = s.aboutBody || '';
+      document.getElementById('set-about-location').value = s.aboutLocation || '';
+      document.getElementById('set-about-email').value = s.aboutEmail || '';
+      document.getElementById('set-copyright').value = s.copyright || '';
+      document.getElementById('set-admin-pin').value = s.adminPin || '';
+
+      const soc = s.socials || {};
+      document.getElementById('set-soc-linkedin').value = soc.linkedin || '';
+      document.getElementById('set-soc-x').value = soc.x || '';
+      document.getElementById('set-soc-youtube').value = soc.youtube || '';
+      document.getElementById('set-soc-instagram').value = soc.instagram || '';
+      document.getElementById('set-soc-facebook').value = soc.facebook || '';
+      document.getElementById('set-soc-pinterest').value = soc.pinterest || '';
+    }
+
+    async function handleLogoUpload(file) {
+      const url = await uploadFileToDisk(file);
+      if (url) {
+        state.settings.logoUrl = url;
+        renderBrandAndContent();
+        scheduleSave();
+      }
+    }
+
+    async function handleHeroUpload(file) {
+      const url = await uploadFileToDisk(file);
+      if (url) {
+        state.settings.heroImage = url;
+        renderBrandAndContent();
+        scheduleSave();
+      }
+    }
+
+    function handleSettingsSubmit(e) {
+      e.preventDefault();
+      const s = state.settings;
+      s.brandName = document.getElementById('set-brand-name').value.trim() || 'STUDIO';
+      s.homeKicker = document.getElementById('set-home-kicker').value.trim();
+      s.homeHeadline = document.getElementById('set-home-headline').value.trim();
+      s.homeSubheadline = document.getElementById('set-home-subheadline').value.trim();
+      s.aboutStatement = document.getElementById('set-about-statement').value.trim();
+      s.aboutBody = document.getElementById('set-about-body').value.trim();
+      s.aboutLocation = document.getElementById('set-about-location').value.trim();
+      s.aboutEmail = document.getElementById('set-about-email').value.trim();
+      s.copyright = document.getElementById('set-copyright').value.trim();
+      s.adminPin = document.getElementById('set-admin-pin').value.trim();
+      s.socials = {
+        linkedin: document.getElementById('set-soc-linkedin').value.trim(),
+        x: document.getElementById('set-soc-x').value.trim(),
+        youtube: document.getElementById('set-soc-youtube').value.trim(),
+        instagram: document.getElementById('set-soc-instagram').value.trim(),
+        facebook: document.getElementById('set-soc-facebook').value.trim(),
+        pinterest: document.getElementById('set-soc-pinterest').value.trim()
+      };
+      renderBrandAndContent();
+      scheduleSave();
+      closeStudioDrawer();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `studio-portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importBackupJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = mergeDeep(structuredClone(DEFAULT_STATE), parsed);
+          workingProjects = [...state.projects];
+          renderAll();
+          scheduleSave();
+          alert('Backup restored and saved to D:\\Portfolio\\uploads.');
+        } catch (err) {
+          alert('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Clipboard Paste & Drag-and-Drop Support for Cover Images
+    window.addEventListener('paste', (e) => {
+      if (document.getElementById('studio-drawer').classList.contains('hidden')) return;
+      const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith('image/'));
+      if (item) {
+        const file = item.getAsFile();
+        if (file) handleCoverSelect(file);
+      }
+    });
+
+    const dz = document.getElementById('cover-dropzone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-black', 'dark:border-white'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-black', 'dark:border-white'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('border-black', 'dark:border-white');
+      if (e.dataTransfer.files?.[0]) handleCoverSelect(e.dataTransfer.files[0]);
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

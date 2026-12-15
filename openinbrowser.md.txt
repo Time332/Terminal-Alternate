@@ -1,0 +1,14 @@
+Verify Your Setup in Chrome
+Open the local URL:
+Go to http://localhost:8090 (or [http://127.0.0.1:8090](http://127.0.0.1:8090)) in your browser.Verification: The full-screen STUDIO home page loads with your upper-right geometric logo and the VIEW PROJECTS → button at the bottom.
+
+Check the disk connection:
+Look at the top-right navigation bar next to the theme toggle.Verification: You should see the green D:\PORTFOLIO\UPLOADS badge and the + STUDIO button.
+
+Test a live upload to D:\:
+Click + STUDIO, upload or paste (Ctrl+V) a test image, and hit Publish to Portfolio.Verification: Open D:\Portfolio\uploads in File Explorer—both your uploaded image file and portfolio-state.json will appear inside that folder automatically.
+
+Quick Operational Notes
+Keep PowerShell open: Leave that python server.py window running (you can minimize it) while viewing or editing your portfolio. Pressing Ctrl+C or closing the window stops the server; to start it again later, run cd D:\Portfolio followed by python server.py.
+
+Viewing on other devices: Because the server binds to 0.0.0.0:8090, you can open it on your phone over local Wi-Fi using the Wi-Fi / LAN address printed in your PowerShell banner, or expose port 8090 via Tailscale (tailscale funnel 8090) or Cloudflare Tunnel (cloudflared tunnel --url http://localhost:8090).

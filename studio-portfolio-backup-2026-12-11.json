@@ -1,0 +1,147 @@
+{
+  "industries": [
+    "3D & CGI",
+    "Architecture",
+    "Industrial Design",
+    "Branding",
+    "Art Direction",
+    "Automotive",
+    "Motion",
+    "Digital"
+  ],
+  "settings": {
+    "brandName": "ArtVault Labs",
+    "logoUrl": "/uploads/20261211_101111_234_logo.jpeg",
+    "heroImage": "/uploads/20261211_102028_286_logo-wpaper.jpeg",
+    "homeKicker": "SELECTED ARCHIVE — 2024 / 2026",
+    "homeHeadline": "Spatial Form, 3D Craft & Visual Systems",
+    "homeSubheadline": "Independent design direction, architectural visualization, procedural surfaces, and digital brand architecture.",
+    "aboutStatement": "We craft architectural visual systems, tactile 3D environments, and high-precision digital experiences built on structural clarity and restraint.",
+    "aboutBody": "Operating independently at the intersection of spatial design, procedural material development, and creative direction. Every project is engineered from first principles—balancing raw material honesty with contemporary digital craft.",
+    "aboutLocation": "Cape Town, South Africa — Worldwide",
+    "aboutEmail": "studio@example.com",
+    "copyright": "© 2026 STUDIO. ALL RIGHTS RESERVED.",
+    "adminPin": "20012801",
+    "socials": {
+      "linkedin": "https://linkedin.com",
+      "x": "https://x.com",
+      "youtube": "https://youtube.com",
+      "instagram": "https://instagram.com",
+      "facebook": "https://facebook.com",
+      "pinterest": "https://pinterest.com"
+    }
+  },
+  "layout": {
+    "viewMode": "bento",
+    "orderMode": "curated",
+    "preset": "bold-narrative",
+    "gutter": "10px",
+    "grayscaleHover": false,
+    "theme": "dark"
+  },
+  "projects": [
+    {
+      "id": "prj-1796978709496",
+      "title": "ArtVault Labs",
+      "industry": "Art Direction",
+      "year": "2026",
+      "group": "Selected Works",
+      "span": "1x1",
+      "desc": "Impasso",
+      "cover": "/uploads/20261211_104442_481_1000081295.jpg",
+      "gallery": []
+    },
+    {
+      "id": "prj-1796977243947",
+      "title": "Void",
+      "industry": "3D & CGI",
+      "year": "2026",
+      "group": "Selected Works",
+      "span": "2x2",
+      "desc": "",
+      "cover": "/uploads/20261211_102028_286_logo-wpaper.jpeg",
+      "gallery": []
+    },
+    {
+      "id": "prj-3",
+      "title": "Vortex GT Concept",
+      "industry": "Automotive",
+      "year": "2025",
+      "group": "3D & Motion",
+      "span": "1x2",
+      "cover": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [],
+      "desc": "Full CGI studio lighting study highlighting aerodynamic carbon surfaces."
+    },
+    {
+      "id": "prj-4",
+      "title": "Aether Acoustics",
+      "industry": "3D & CGI",
+      "year": "2025",
+      "group": "Hardware & Objects",
+      "span": "1x2",
+      "cover": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80",
+      "gallery": [],
+      "desc": "Procedural brushed aluminum shaders and studio product visualization."
+    },
+    {
+      "id": "prj-5",
+      "title": "Maison Noir Editorial",
+      "industry": "Art Direction",
+      "year": "2024",
+      "group": "Identity & Print",
+      "span": "2x2",
+      "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [],
+      "desc": "Monochrome lookbook direction and Swiss typographic grid system."
+    },
+    {
+      "id": "prj-2",
+      "title": "Obsidian Chrono 01",
+      "industry": "Industrial Design",
+      "year": "2026",
+      "group": "Hardware & Objects",
+      "span": "1x2",
+      "cover": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [],
+      "desc": "CNC-milled anodized chassis and minimalist instrumentation interface."
+    },
+    {
+      "id": "prj-6",
+      "title": "Kinetic Void",
+      "industry": "3D & CGI",
+      "year": "2024",
+      "group": "3D & Motion",
+      "span": "1x1",
+      "desc": "Real-time particle simulation and architectural light projection.",
+      "cover": "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=80",
+      "gallery": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "ast-1",
+      "title": "Raw Board-Formed Concrete PBR",
+      "category": "Textures",
+      "specs": "8K PNG / Albedo, Normal, Roughness, Displacement",
+      "year": "2026",
+      "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "id": "ast-2",
+      "title": "Brushed Anodized Titanium Shader",
+      "category": "Shaders & Materials",
+      "specs": "Blender 4.x / Cycles & Octane Node Group",
+      "year": "2026",
+      "image": "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "id": "ast-3",
+      "title": "Architectural Studio Light Rig v2",
+      "category": "3D Presets",
+      "specs": "HDRI + Area Light Presets for Product & Auto",
+      "year": "2025",
+      "image": "https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=1200&q=80"
+    }
+  ]
+}
